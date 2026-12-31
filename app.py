@@ -98,7 +98,7 @@ st.markdown("""
 col1, col2, col3, col4 = st.columns(4)
 col1.metric("Game Simulasi", f"{len(df):,}".replace(",", "."))
 col2.metric("Harga Median", f"${df['price'].median():.2f}")
-col3.metric("Game Gratis", f"{int((df['price'] == 0).sum()):,}".replace(",", "."))
+col3.metric("Harga Tertinggi", f"${df['price'].max():.2f}")
 col4.metric("Precision@5", "88,8%")
 
 st.write("")
@@ -169,14 +169,14 @@ else:
     with st.expander("Lihat hasil dalam bentuk tabel"):
         display_df = pd.DataFrame({
             "Nama Game": result["name"].values,
-            "Genre": [", ".join(clean_genres(x)) or "-" for x in result["genres"]],
+            "Genre Pendamping": [", ".join(clean_genres(x)) or "Tidak ada" for x in result["genres"]],
             "Harga (USD)": result["price"].values,
             "Kemiripan": [f"{x*100:.2f}%" for x in result["similarity"]],
             "Kesamaan Genre/Tag": [", ".join(x[:6]) if x else "-" for x in result["common"]],
         })
         st.dataframe(display_df, use_container_width=True, hide_index=True, column_config={
             "Nama Game": st.column_config.TextColumn(width="medium"),
-            "Genre": st.column_config.TextColumn(width="medium"),
+            "Genre Pendamping": st.column_config.TextColumn(width="medium"),
             "Harga (USD)": st.column_config.NumberColumn(format="$%.2f", width="small"),
             "Kemiripan": st.column_config.TextColumn(width="small"),
             "Kesamaan Genre/Tag": st.column_config.TextColumn(width="large"),
