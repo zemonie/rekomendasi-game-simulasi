@@ -126,7 +126,7 @@ st.markdown(f"""
 <div class="card">
   <div class="game-title">{html.escape(str(selected['name']))}</div>
   <div class="muted"><b>Genre utama:</b> Simulation &nbsp;•&nbsp; <b>Harga:</b> ${selected['price']:.2f} &nbsp;•&nbsp; <b>Rekomendasi pengguna:</b> {int(selected['recommendations']):,}</div>
-  <div style="margin-top:14px;"><b>Genre pendamping</b><br>{chips(selected_genres) if selected_genres else '-'}</div>
+  <div style="margin-top:14px;"><b>Genre pendamping</b><br>{chips(selected_genres) if selected_genres else '<span style="color:#9fb3c8;">Tidak ada genre pendamping, kemiripan dihitung dari tag</span>'}</div>
   <div style="margin-top:10px;"><b>Tag</b><br>{chips(selected_tags, 'tag-chip')}</div>
 </div>
 """.replace(",", "."), unsafe_allow_html=True)
