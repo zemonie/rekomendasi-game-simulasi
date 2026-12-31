@@ -1,0 +1,10 @@
+Tahap,Jumlah Data
+Data awal,89618
+Setelah nama kosong dibuang,89618
+Setelah filter genre Simulation,18570
+Setelah genre/tag kosong dibuang,14964
+Setelah harga tidak valid dibuang,14964
+Setelah duplikat dibuang,14933
+Setelah filter rekomendasi >= 50,4142
+Setelah aplikasi non-game dibuang,4130
+Data akhir yang digunakan,4130
