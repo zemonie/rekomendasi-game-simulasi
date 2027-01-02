@@ -42,7 +42,7 @@ div[data-testid="stExpander"] summary svg { fill: #ffffff !important; color: #ff
 .stDownloadButton button { background: #2563eb !important; color: white !important; border: 1px solid #60a5fa !important; border-radius: 12px !important; font-weight: 700 !important; }
 .stDownloadButton button:hover { background: #1d4ed8 !important; color: white !important; }
 div[data-testid="stImage"] button { display: none !important; }
-div[data-testid="stSlider"] { filter: hue-rotate(115deg) saturate(1.2); }
+div[data-testid="stSlider"] { filter: hue-rotate(115deg) saturate(0.85) brightness(1.4); }
 div[data-testid="stSlider"] label { filter: hue-rotate(-115deg); }
 </style>
 """, unsafe_allow_html=True)
