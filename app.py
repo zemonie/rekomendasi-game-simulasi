@@ -37,10 +37,9 @@ div[data-testid="stExpander"] { background: rgba(255,255,255,.05); border: 1px s
 div[data-testid="stExpander"] summary { background: #162033 !important; color: #ffffff !important; }
 div[data-testid="stExpander"] summary p { color: #ffffff !important; font-weight: 700; }
 div[data-testid="stExpander"] summary svg { fill: #ffffff !important; color: #ffffff !important; }
-div[data-testid="stImage"] button { display: none !important; }
-
 .stDownloadButton button { background: #2563eb !important; color: white !important; border: 1px solid #60a5fa !important; border-radius: 12px !important; font-weight: 700 !important; }
 .stDownloadButton button:hover { background: #1d4ed8 !important; color: white !important; }
+div[data-testid="stImage"] button { display: none !important; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -89,13 +88,19 @@ def image_url(row):
         val = row.get(col)
         if isinstance(val, str) and val.startswith("http"):
             return val
-    for col in ["appid", "app_id", "steam_appid", "id", "AppID", "appId"]:
+    for col in ["appid", "app_id", "steam_appid", "id"]:
         try:
             appid = int(float(row.get(col)))
         except (TypeError, ValueError):
             continue
         return f"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{appid}/header.jpg"
     return None
+
+def img_tag(row, css_class):
+    url = image_url(row)
+    if not url:
+        return ""
+    return f'<img class="{css_class}" src="{url}" loading="lazy">'
 
 try:
     df = load_data()
@@ -128,8 +133,7 @@ with st.container(border=True):
     with left:
         selected_name = st.selectbox("Game simulasi favorit", game_names, index=default_index, help="Ketik nama game untuk mencari lebih cepat.")
     with middle:
-       max_slider = max(10, min(100, int(df["price"].quantile(0.99)) + 1))
-        budget = st.slider("Batas harga maksimum (USD)", 0, max_slider, min(20, max_slider), 1)
+        budget = st.slider("Batas harga maksimum (USD)", 0, 100, 20, 1)
     with right:
         top_n = st.selectbox("Jumlah rekomendasi", [5, 10, 15, 20], index=0)
 
@@ -139,11 +143,9 @@ selected_genres = clean_genres(selected["genres"])
 selected_tags = clean_tags(selected["tags"])
 
 st.subheader("2. Game yang dipilih")
-selected_img = image_url(selected)
-if selected_img:
-    st.image(selected_img, width=460)
 st.markdown(f"""
 <div class="card">
+  {img_tag(selected, 'selected-img')}
   <div class="game-title">{html.escape(str(selected['name']))}</div>
   <div class="muted"><b>Genre utama:</b> Simulation &nbsp;•&nbsp; <b>Harga:</b> ${selected['price']:.2f} &nbsp;•&nbsp; <b>Rekomendasi pengguna:</b> {int(selected['recommendations']):,}</div>
   <div style="margin-top:14px;"><b>Genre pendamping</b><br>{chips(selected_genres) if selected_genres else '<span style="color:#9fb3c8;">Tidak ada genre pendamping, kemiripan dihitung dari tag</span>'}</div>
@@ -173,11 +175,9 @@ else:
             genres = clean_genres(row["genres"])
             common = row["common"][:6]
             with col:
-                rec_img = image_url(row)
-                if rec_img:
-                    st.image(rec_img, use_container_width=True)
                 st.markdown(f"""
                 <div class="rec-card">
+                  {img_tag(row, 'game-img')}
                   <div class="rank">Rekomendasi #{rank}</div>
                   <div class="rec-name">{html.escape(str(row['name']))}</div>
                   <div><span class="price">${row['price']:.2f}</span> &nbsp; <span class="sim">Kemiripan {row['similarity']*100:.2f}%</span></div>
