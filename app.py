@@ -39,6 +39,7 @@ div[data-testid="stExpander"] summary p { color: #ffffff !important; font-weight
 div[data-testid="stExpander"] summary svg { fill: #ffffff !important; color: #ffffff !important; }
 .stDownloadButton button { background: #2563eb !important; color: white !important; border: 1px solid #60a5fa !important; border-radius: 12px !important; font-weight: 700 !important; }
 .stDownloadButton button:hover { background: #1d4ed8 !important; color: white !important; }
+div[data-testid="stImage"] button { display: none !important; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -126,7 +127,7 @@ with st.container(border=True):
     with left:
         selected_name = st.selectbox("Game simulasi favorit", game_names, index=default_index, help="Ketik nama game untuk mencari lebih cepat.")
     with middle:
-        max_slider = max(10, min(60, int(df["price"].quantile(0.99)) + 1))
+       max_slider = max(10, min(100, int(df["price"].quantile(0.99)) + 1))
         budget = st.slider("Batas harga maksimum (USD)", 0, max_slider, min(20, max_slider), 1)
     with right:
         top_n = st.selectbox("Jumlah rekomendasi", [5, 10, 15, 20], index=0)
