@@ -137,7 +137,7 @@ with st.container(border=True):
     with middle:
         budget = st.slider("Batas harga maksimum (USD)", 0, 100, 20, 1)
     with right:
-        top_n = st.selectbox("Jumlah rekomendasi", [5, 10, 15, 20], index=0)
+        top_n = st.selectbox("Jumlah rekomendasi", [5, 10, 15, 20, 30, 50, 75, 100], index=0)
 
 selected_index = df.index[df["name"] == selected_name][0]
 selected = df.loc[selected_index]
