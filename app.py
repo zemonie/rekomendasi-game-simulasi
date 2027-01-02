@@ -37,9 +37,10 @@ div[data-testid="stExpander"] { background: rgba(255,255,255,.05); border: 1px s
 div[data-testid="stExpander"] summary { background: #162033 !important; color: #ffffff !important; }
 div[data-testid="stExpander"] summary p { color: #ffffff !important; font-weight: 700; }
 div[data-testid="stExpander"] summary svg { fill: #ffffff !important; color: #ffffff !important; }
+div[data-testid="stImage"] button { display: none !important; }
+
 .stDownloadButton button { background: #2563eb !important; color: white !important; border: 1px solid #60a5fa !important; border-radius: 12px !important; font-weight: 700 !important; }
 .stDownloadButton button:hover { background: #1d4ed8 !important; color: white !important; }
-div[data-testid="stImage"] button { display: none !important; }
 </style>
 """, unsafe_allow_html=True)
 
