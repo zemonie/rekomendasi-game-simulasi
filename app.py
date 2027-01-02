@@ -26,8 +26,10 @@ st.markdown("""
 .price { color: #4ade80; font-size: 22px; font-weight: 800; }
 .sim { color: #facc15; font-weight: 800; }
 .small { color: #cbd5e1; font-size: 14px; line-height: 1.55; }
-.game-img { width: 100%; border-radius: 12px; margin-bottom: 12px; display: block; }
-.selected-img { width: 100%; max-width: 460px; border-radius: 14px; margin-bottom: 16px; display: block; }
+.game-img { width: 100%; height: auto; border-radius: 12px; margin: 0 0 12px 0; display: block; }
+.selected-img { width: 460px; max-width: 100%; height: auto; border-radius: 14px; margin: 0 0 16px 0; display: block; }
+.card p, .rec-card p { margin: 0; padding: 0; line-height: 0; }
+.card .small, .rec-card .small { line-height: 1.55; margin: 8px 0; }
 div[data-testid="stMetric"] { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); padding: 16px; border-radius: 16px; }
 div[data-testid="stMetricLabel"] { color: #bfdbfe; }
 div[data-testid="stMetricValue"] { color: white; }
