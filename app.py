@@ -42,6 +42,11 @@ div[data-testid="stExpander"] summary svg { fill: #ffffff !important; color: #ff
 .stDownloadButton button { background: #2563eb !important; color: white !important; border: 1px solid #60a5fa !important; border-radius: 12px !important; font-weight: 700 !important; }
 .stDownloadButton button:hover { background: #1d4ed8 !important; color: white !important; }
 div[data-testid="stImage"] button { display: none !important; }
+div[data-testid="stSlider"] [data-baseweb="slider"] { filter: hue-rotate(115deg) saturate(1.2); }
+div[data-testid="stSlider"] [role="slider"] { background-color: #22c55e !important; border-color: #22c55e !important; }
+div[data-testid="stSlider"] [data-testid="stSliderThumbValue"],
+div[data-testid="stSlider"] [data-testid="stTickBarMin"],
+div[data-testid="stSlider"] [data-testid="stTickBarMax"] { color: #4ade80 !important; }
 </style>
 """, unsafe_allow_html=True)
 
